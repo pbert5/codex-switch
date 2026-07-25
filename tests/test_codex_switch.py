@@ -1,19 +1,16 @@
 from __future__ import annotations
 
 import base64
-import importlib.util
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-MODULE_PATH = Path(__file__).with_name("codex-switch.py")
-SPEC = importlib.util.spec_from_file_location("codex_switch", MODULE_PATH)
-assert SPEC and SPEC.loader
-codex_switch = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(codex_switch)
+from codex_switch import cli as codex_switch
 
 
 def token(payload: dict) -> str:

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-switch"
+version = "0.1.0"
+description = "Switch Codex auth profiles using a shared file store."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "pbert5" }]
+
+[project.scripts]
+codex-switch = "codex_switch.cli:main"
+
+[tool.setuptools]
+packages = ["codex_switch"]
